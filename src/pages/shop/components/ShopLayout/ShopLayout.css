@@ -1,0 +1,330 @@
+/* Shop Layout Framework Styles */
+
+/* Main Shop Dashboard Container - Luxury Dark Theme */
+.shop-dashboard {
+  min-height: 100vh;
+  background-color: #1a1a1a;
+  display: flex;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #E0E0E0;
+  margin-left: 80px; /* Account for main dashboard sidebar */
+}
+
+/* Sidebar Styles - Luxury Dark */
+.shop-sidebar {
+  width: 280px;
+  background: #323232;
+  backdrop-filter: blur(10px);
+  border-radius: 0 20px 20px 0;
+  padding: 2rem 0;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  overflow-y: auto;
+  position: fixed;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.shop-sidebar.sidebar-visible {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.shop-sidebar.sidebar-hidden {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+/* Sidebar Toggle Button - Luxury Dark */
+.sidebar-toggle {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  z-index: 1000;
+  background: #262626;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease, left 0.3s ease;
+  color: #4a90e2;
+  font-size: 1.2rem;
+}
+
+.sidebar-toggle:hover {
+  background: #424242;
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-toggle.sidebar-open {
+  left: calc(24rem + 80px); /* Account for main sidebar width */
+}
+
+.sidebar-toggle.sidebar-closed {
+  left: calc(2rem + 80px); /* Account for main sidebar width */
+}
+
+/* Sidebar Overlay for Mobile */
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 99;
+  display: none;
+}
+
+.sidebar-header {
+  text-align: center;
+  padding: 0 2rem 2rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 2rem;
+}
+
+.sidebar-logo {
+  font-size: 2.5rem;
+  color: #4a90e2;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-header h3 {
+  margin: 0;
+  color: #E0E0E0;
+  font-weight: 600;
+}
+
+.sidebar-nav {
+  padding: 0 1rem;
+}
+
+.nav-section {
+  margin-bottom: 2rem;
+}
+
+.nav-section h4 {
+  margin: 0 0 1rem 1rem;
+  color: #a0a0a0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.25rem;
+  color: #a0a0a0;
+  text-decoration: none;
+  border-radius: 10px;
+  transition: all 0.2s;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.nav-item:hover {
+  background: #262626;
+  color: #4a90e2;
+  transform: translateX(4px);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.nav-item.active {
+  background: #4a90e2;
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.nav-item svg {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+/* Main Content Area */
+.shop-main-content {
+  flex: 1;
+  padding: 2rem;
+  transition: margin-left 0.3s ease;
+}
+
+.shop-main-content.content-with-sidebar {
+  margin-left: 280px;
+}
+
+.shop-main-content.content-full-width {
+  margin-left: 0;
+}
+
+.shop-dashboard-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.shop-dashboard-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  color: #E0E0E0;
+}
+
+.shop-dashboard-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  color: #E0E0E0;
+}
+
+.shop-icon {
+  font-size: 2rem;
+  color: #4a90e2;
+}
+
+.shop-dashboard-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.9;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.6;
+  color: #a0a0a0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .shop-dashboard {
+    margin-left: 0; /* Remove main sidebar margin on mobile */
+  }
+  
+  .shop-sidebar {
+    width: 280px;
+    border-radius: 0;
+  }
+  
+  .sidebar-overlay {
+    display: block;
+  }
+  
+  .shop-main-content.content-with-sidebar {
+    margin-left: 0;
+  }
+  
+  .sidebar-toggle.sidebar-open {
+    left: 2rem;
+  }
+  
+  .sidebar-toggle.sidebar-closed {
+    left: 2rem;
+  }
+}
+
+/* Message Styles - Luxury Dark Theme */
+.success-message {
+  background-color: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+.error-message {
+  background-color: rgba(244, 67, 54, 0.1);
+  border: 1px solid rgba(244, 67, 54, 0.3);
+  color: #f44336;
+  padding: 0.8rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Loading Styles - Luxury Dark Theme */
+.loading {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: #1a1a1a;
+  color: #E0E0E0;
+  gap: 1rem;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.loading > div:first-child {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #E0E0E0;
+}
+
+.loading > div:nth-child(2) {
+  font-size: 0.9rem;
+  color: #a0a0a0;
+}
+
+/* Button Styles - Luxury Dark Theme */
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  box-shadow: 0 4px 12px rgba(74, 144, 226, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(74, 144, 226, 0.4);
+}
+
+.btn-secondary {
+  background: #424242;
+  color: #E0E0E0;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.4);
+}
+
+.btn-secondary:hover {
+  background: #505050;
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0px 6px 12px rgba(0, 0, 0, 0.25);
+}
